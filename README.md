@@ -5,6 +5,10 @@
   <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=git&label=Tag" alt="Latest tag for DoAnDienTuYSinh_STM32_MAX30100_LCD" /></a>
   <img src="https://img.shields.io/badge/Portfolio-English%20review%20ready-0f766e?style=for-the-badge" alt="English portfolio ready" />
 </p>
+<p align="center">
+  <img src="assets/portfolio-motion.svg" alt="Animated engineering portfolio visual for DoAnDienTuYSinh_STM32_MAX30100_LCD" width="100%" />
+</p>
+
 
 ## Overview
 

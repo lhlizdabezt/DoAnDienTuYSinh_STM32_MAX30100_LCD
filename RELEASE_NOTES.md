@@ -1,17 +1,18 @@
-# English Portfolio Refresh
-
-## Main updates
-
-- Rewrote the public README in English for HR and engineering review.
-- Standardized the repository summary, reviewer map, evidence highlights, scope boundaries and release/tag links.
-- Preserved an evidence-first tone: clear technical nouns, bounded claims and no production ownership beyond the repository material.
-
-## Repository evidence
-
-- STM32F103C8T6 / Blue Pill microcontroller workflow.
-- MAX30100/MAX30102 sensor integration through I2C.
-- LCD1602 display output and Proteus / STM32duino demonstration material.
+# English Visual Portfolio Refresh - 2026-06-02
 
 ## Scope
 
-Biomedical electronics course prototype. It is educational instrumentation evidence and is not presented as a certified medical device.
+This refresh keeps `DoAnDienTuYSinh_STM32_MAX30100_LCD` aligned with an English-facing engineering portfolio for HR and technical review.
+
+## Changes
+
+- Added an ASCII-safe animated SVG visual under `assets/portfolio-motion.svg`.
+- Embedded the visual in `README.md` for immediate GitHub rendering.
+- Standardized Markdown and binary asset handling through `.gitattributes`.
+- Kept the repository description evidence-first and scoped to: Biomedical electronics and embedded prototype.
+
+## Review Context
+
+Primary stack: STM32F103C8T6, MAX30100, MAX30102, LCD1602, I2C, GPIO, Proteus.
+
+The repository remains bounded to its real artifacts and does not claim production ownership beyond what the source tree, reports, code or release assets can support.
