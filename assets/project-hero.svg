@@ -33,8 +33,7 @@
     <text x="48" y="79" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f172a">BPM: 078</text>
     <text x="48" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f766e">SpO2: 98%</text>
     <path d="M28 156 H76 L95 124 L122 190 L154 140 L174 156 H257" fill="none" stroke="url(#pulse)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-      <animate attributeName="stroke-dasharray" values="0 420;210 210;420 0" dur="2.4s" repeatCount="indefinite"/>
-    </path>
+</path>
     <circle cx="234" cy="176" r="8" fill="#22c55e">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="1s" repeatCount="indefinite"/>
       <animate attributeName="r" values="6;12;6" dur="1s" repeatCount="indefinite"/>
