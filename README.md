@@ -1,67 +1,114 @@
 # STM32 Biomedical SpO2 and Heart-Rate Monitor
 
-<p align="center">
-  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=github&label=Release" alt="Latest release for DoAnDienTuYSinh_STM32_MAX30100_LCD" /></a>
-  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=git&label=Tag" alt="Latest tag for DoAnDienTuYSinh_STM32_MAX30100_LCD" /></a>
-  <img src="https://img.shields.io/badge/Portfolio-English%20review%20ready-0f766e?style=for-the-badge" alt="English portfolio ready" />
-</p>
-<p align="center">
-  <img src="assets/portfolio-motion.svg" alt="Animated engineering portfolio visual for DoAnDienTuYSinh_STM32_MAX30100_LCD" width="100%" />
-</p>
+![Profile](https://img.shields.io/badge/Profile-lhlizdabezt-0B3D91?style=for-the-badge)
+![Writing](https://img.shields.io/badge/Writing-IEEE%20and%20Harvard%20style-1F6F5B?style=for-the-badge)
+![Language](https://img.shields.io/badge/Language-English%20US-7A1E3A?style=for-the-badge)
+![Review](https://img.shields.io/badge/Status-Reviewer%20Ready-333333?style=for-the-badge)
 
+![STM32 Biomedical SpO2 and Heart-Rate Monitor reviewer card](assets/reviewer-card.svg)
 
-## Overview
+## Executive Summary
 
-This repository presents an STM32-based biomedical electronics prototype using a MAX30100/MAX30102 pulse-oximeter sensor and LCD1602 display.
+This repository documents an embedded biomedical electronics prototype that reads pulse-oximetry data through the MAX30100 or MAX30102 family, processes heart-rate and SpO2 values on an STM32F103C8T6 board, and displays the result through an LCD1602 module. The public presentation is scoped as an educational engineering prototype, not a certified medical device.
+
+## Project Snapshot
 
 | Field | Details |
 |---|---|
-| Repository | [DoAnDienTuYSinh_STM32_MAX30100_LCD](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD) |
-| Portfolio category | Biomedical electronics / embedded systems coursework project |
-| Primary stack | STM32F103C8T6, MAX30100/MAX30102, LCD1602, I2C, GPIO, STM32duino, Proteus, Arduino IDE. |
-| Latest release | [GitHub Releases](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest) |
-| Tags | [Version tags](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tags) |
-| Owner profile | [Luong Hai Long](https://github.com/lhlizdabezt) |
+| Repository | [lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD) |
+| Portfolio Track | Biomedical electronics, STM32 firmware, sensor integration, and display evidence |
+| Public Status | Reviewer-ready English guide with release-backed evidence |
+| Latest Release | [Open stable release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest) |
+| Owner Profile | [lhlizdabezt](https://github.com/lhlizdabezt) |
+| Contact | 22207056@student.hcmus.edu.vn; luonghailong.work@gmail.com; Tel: +84988114708 |
 
-## Reviewer Map
+## Reviewer Evidence Map
 
-| What to Review | Where to Look | Why It Matters |
-|---|---|---|
-| Technical scope | This README and source tree | Gives a quick, bounded reading path before opening every file |
-| Evidence assets | Release page and top-level project files | Shows what can be downloaded or inspected quickly |
-| Implementation material | Source folders, scripts, notebooks or design files | Connects the portfolio claim to real project artifacts |
-| Version history | Tags and release notes | Makes the repository easier to audit over time |
+- Firmware source for sensor acquisition, display output, and serial monitoring.
+- Proteus and visual assets that support the hardware integration narrative.
+- English reviewer notes that clarify educational scope and safety limitations.
+- Release-backed visual evidence for seminar, HR, and academic review.
 
-## Evidence Highlights
+## Implementation Review Notes
 
-- STM32F103C8T6 / Blue Pill microcontroller workflow.
-- MAX30100/MAX30102 sensor integration through I2C.
-- LCD1602 display output and Proteus / STM32duino demonstration material.
-- Video, GIF and release assets packaged for reviewer inspection.
+| Review Point | What To Check |
+|---|---|
+| Problem framing | Confirm that the README explains the engineering purpose without exaggerated claims. |
+| Technical evidence | Inspect the source folders, reports, scripts, schematics, or visual assets listed below. |
+| Reproducibility | Use the local instructions where tools are available, or rely on the release snapshot for portfolio review. |
+| Communication quality | Check headings, captions, tables, and release notes for clear English technical writing. |
+| Professional boundary | Treat the repository as educational or portfolio evidence unless the source explicitly proves production deployment. |
 
 ## Repository Structure
 
-| Path | Purpose |
+| Path | Reviewer Purpose |
 |---|---|
-| `assets/` | Top-level directory included in the repository |
-| `scripts/` | Top-level directory included in the repository |
-| `22207056_DoAnDienTuYSinh_22DTV_CLC1.pptx` | Top-level file included in the repository |
-| `22207056_DoAnYSinh_LuongHaiLong.mp4` | Top-level file included in the repository |
-| `stm-max30100-lcd.ino` | Top-level file included in the repository |
-| `STM32F103C8T6 MAX30100 LCD 2025.pdsprj` | Top-level file included in the repository |
+| `*.ino` | Firmware sketch for the STM32 biomedical monitoring prototype. |
+| `assets/` | Pulse-wave visuals, generated reviewer card, and release images. |
+| `scripts/` | Utility scripts used to render public visual evidence. |
+| `RELEASE_NOTES.md` | Release changelog for the English reviewer guide. |
 
-## Scope and Boundaries
+## How To Review
 
-Biomedical electronics course prototype. It is educational instrumentation evidence and is not presented as a certified medical device.
+- Read the educational scope first so the prototype is not mistaken for a medical product.
+- Inspect the firmware to understand sensor reading, display update, and serial-output flow.
+- Review the pulse-wave visual assets for demonstration context.
+- Use the latest release as the stable portfolio snapshot.
 
-## Role and Portfolio Context
+## How To Use Or Inspect Locally
 
-Luong Hai Long uses this repository as embedded biomedical-electronics evidence within a broader hardware/software portfolio.
+- Open the firmware sketch in Arduino IDE or a compatible STM32duino workflow.
+- Connect the pulse-oximetry sensor through I2C and the LCD1602 through the documented display wiring.
+- Upload to an STM32F103C8T6-compatible board after confirming board support and library dependencies.
+- Use the serial monitor and LCD output for educational validation only.
 
-## Release and Tagging Notes
+## Visual Evidence
 
-This repository is maintained as part of an English-facing engineering portfolio. Releases and tags are used to preserve reviewable snapshots of the project, including source state, documentation updates and any available visual or report assets.
+![Animated English reviewer card.](assets/reviewer-card.svg)
+
+*Animated English reviewer card.*
+
+![Pulse-wave preview for the biomedical prototype.](assets/pulse-wave-preview.png)
+
+*Pulse-wave preview for the biomedical prototype.*
+
+## Release, Tags, And Topics
+
+- Current release target: `reviewer-guide-2026-06-02`.
+- Recommended topic set: `stm32, max30100, pulse-oximeter, lcd1602, i2c, biomedical-electronics, embedded-systems, proteus, firmware, sensor-integration`.
+- Release notes are maintained in [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for stable reviewer traceability.
+- The release archive is intended for HR review, seminar evidence, and academic portfolio verification.
+
+## Contact And Professional Links
+
+| Channel | Link |
+|---|---|
+| GitHub | [https://github.com/lhlizdabezt](https://github.com/lhlizdabezt) |
+| LinkedIn | [https://www.linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
+| Facebook | [https://www.facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
+| Instagram | [https://www.instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
+| YouTube | [https://www.youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
+| TikTok | [https://www.tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
+| Academic Email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
+| Professional Email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
+| Phone | [+84988114708](tel:+84988114708) |
+
+## FAQ
+
+| Question | Answer |
+|---|---|
+| Is this a medical device? | No. It is an educational prototype and is not certified for diagnosis, treatment, or clinical monitoring. |
+| Why are MAX30100 and MAX30102 both mentioned? | They belong to the same pulse-oximetry learning context; reviewers should verify the exact sensor module used in the local build. |
+| What is the engineering value? | The project demonstrates embedded sensor integration, display control, timing awareness, and public documentation discipline. |
+
+## Scope And Boundaries
+
+- This repository is presented as public engineering portfolio evidence.
+- Claims are intentionally limited to what the repository, report, source files, simulations, or visual assets can support.
+- Public text is written in English (United States) for HR, faculty, and engineering reviewers.
+- SVG text is kept ASCII-safe to reduce rendering errors, mojibake, and missing-glyph blocks.
+- Motion visuals avoid moving dotted paths, curved connector lines, and text-over-line compositions.
 
 ## Writing Standard
 
-The README follows an evidence-first style: direct technical nouns, clear project boundaries, release-backed artifacts and no inflated claims beyond what the repository can support.
+The public README, release notes, captions, and reviewer-facing metadata are written in a restrained IEEE and Harvard-inspired style: concise, evidence-first, technically accurate, and suitable for Electronics and Telecommunications portfolio review.
