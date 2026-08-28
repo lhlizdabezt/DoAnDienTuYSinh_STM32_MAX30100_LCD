@@ -1,4 +1,4 @@
-# v1.2.2 - Firmware and Evidence Correction
+# v1.2.3 - Complete Prototype Release
 
 ## Changes
 
@@ -7,6 +7,7 @@
 - Translated firmware comments, LCD labels, and serial diagnostics to ASCII-safe US English.
 - Documented the exact display pins, one-second reporting period, 115200-baud diagnostics, and error behavior.
 - Preserved the Proteus project, editable presentation, demonstration video, and generated visual assets.
+- Added direct release downloads and packaged the firmware, Proteus project, presentation, recorded demonstration, motion asset, and full tracked source snapshot.
 
 ## Verification
 
