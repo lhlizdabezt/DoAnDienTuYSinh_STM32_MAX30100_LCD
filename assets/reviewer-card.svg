@@ -24,6 +24,6 @@
   <text class="title" x="70" y="125"><tspan x="70" dy="0">STM32 Biomedical SpO2 and Heart-Rate</tspan><tspan x="70" dy="38">Monitor</tspan></text>
   <text class="body" x="70" y="220"><tspan x="70" dy="0">STM32 sensor acquisition, pulse oximetry, LCD output, and</tspan><tspan x="70" dy="25">educational safety scope.</tspan></text>
   <g class="chip" style="animation-delay:0.00s"><rect x="70" y="272" width="120" height="34" rx="8"/><text x="86" y="295">stm32</text></g> <g class="chip" style="animation-delay:0.16s"><rect x="204" y="272" width="120" height="34" rx="8"/><text x="220" y="295">max30100</text></g> <g class="chip" style="animation-delay:0.32s"><rect x="338" y="272" width="148" height="34" rx="8"/><text x="354" y="295">pulse-oximeter</text></g> <g class="chip" style="animation-delay:0.48s"><rect x="500" y="272" width="120" height="34" rx="8"/><text x="516" y="295">lcd1602</text></g>
-  <text x="920" y="304" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">IEEE style</text>
-  <text x="920" y="330" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">English reviewer guide</text>
+  <text x="920" y="304" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">1 s updates</text>
+  <text x="920" y="330" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">Educational prototype</text>
 </svg>

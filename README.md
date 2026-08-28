@@ -1,114 +1,107 @@
-# STM32 Biomedical SpO2 and Heart-Rate Monitor
+# STM32 MAX30100 Heart-Rate and SpO2 Monitor
 
-![Profile](https://img.shields.io/badge/Profile-lhlizdabezt-0B3D91?style=for-the-badge)
-![Writing](https://img.shields.io/badge/Writing-IEEE%20and%20Harvard%20style-1F6F5B?style=for-the-badge)
-![Language](https://img.shields.io/badge/Language-English%20US-7A1E3A?style=for-the-badge)
-![Review](https://img.shields.io/badge/Status-Reviewer%20Ready-333333?style=for-the-badge)
+<p align="center">
+  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=github&label=Release" alt="Latest biomedical prototype release" /></a>
+  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=git&label=Tag" alt="Latest repository tag" /></a>
+  <img src="https://img.shields.io/badge/MCU-STM32F103C8T6-0f766e?style=for-the-badge" alt="STM32F103C8T6 microcontroller" />
+  <img src="https://img.shields.io/badge/Sensor-MAX30100-2563eb?style=for-the-badge" alt="MAX30100 pulse-oximetry sensor" />
+</p>
 
-![STM32 Biomedical SpO2 and Heart-Rate Monitor reviewer card](assets/reviewer-card.svg)
+<p align="center">
+  <img src="assets/project-hero.svg" alt="STM32 MAX30100 educational monitor overview" width="100%" />
+</p>
 
-## Executive Summary
+This biomedical-electronics course prototype reads heart-rate and oxygen-saturation estimates from a MAX30100 module, updates a 16x2 LCD once per second, and mirrors results over `Serial1`. It is an educational demonstrator, not a medical device.
 
-This repository documents an embedded biomedical electronics prototype that reads pulse-oximetry data through the MAX30100 or MAX30102 family, processes heart-rate and SpO2 values on an STM32F103C8T6 board, and displays the result through an LCD1602 module. The public presentation is scoped as an educational engineering prototype, not a certified medical device.
+## System contract
 
-## Project Snapshot
-
-| Field | Details |
+| Element | Repository evidence |
 |---|---|
-| Repository | [lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD) |
-| Portfolio Track | Biomedical electronics, STM32 firmware, sensor integration, and display evidence |
-| Public Status | Reviewer-ready English guide with release-backed evidence |
-| Latest Release | [Open stable release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest) |
-| Owner Profile | [lhlizdabezt](https://github.com/lhlizdabezt) |
-| Contact | 22207056@student.hcmus.edu.vn; luonghailong.work@gmail.com; Tel: +84988114708 |
+| Microcontroller | STM32F103C8T6-compatible STM32duino target |
+| Sensor | `MAX30100_PulseOximeter` over I2C through `Wire` |
+| Display | LCD1602 in 4-bit parallel mode through `LiquidCrystal` |
+| Output cadence | `REPORTING_PERIOD_MS = 1000` |
+| Serial diagnostics | `Serial1` at 115200 baud |
+| Displayed values | Heart rate in BPM and estimated SpO2 percentage |
 
-## Reviewer Evidence Map
+## Firmware flow
 
-- Firmware source for sensor acquisition, display output, and serial monitoring.
-- Proteus and visual assets that support the hardware integration narrative.
-- English reviewer notes that clarify educational scope and safety limitations.
-- Release-backed visual evidence for seminar, HR, and academic review.
+```text
+Initialize Serial1 and LCD
+        -> initialize MAX30100 over I2C
+        -> service pox.update() continuously
+        -> read BPM and SpO2 every second
+        -> update LCD1602 and Serial1
+```
 
-## Implementation Review Notes
+The firmware stops in a visible error state if sensor initialization fails. The callback reports detected beats; it does not perform clinical alarm logic.
 
-| Review Point | What To Check |
+## Repository map
+
+| Path | Purpose |
 |---|---|
-| Problem framing | Confirm that the README explains the engineering purpose without exaggerated claims. |
-| Technical evidence | Inspect the source folders, reports, scripts, schematics, or visual assets listed below. |
-| Reproducibility | Use the local instructions where tools are available, or rely on the release snapshot for portfolio review. |
-| Communication quality | Check headings, captions, tables, and release notes for clear English technical writing. |
-| Professional boundary | Treat the repository as educational or portfolio evidence unless the source explicitly proves production deployment. |
+| [`stm-max30100-lcd.ino`](stm-max30100-lcd.ino) | Firmware, pin map, sensor service loop, LCD output, and serial diagnostics |
+| [`STM32F103C8T6 MAX30100 LCD 2025.pdsprj`](STM32F103C8T6%20MAX30100%20LCD%202025.pdsprj) | Proteus project retained as simulation evidence |
+| [`22207056_DoAnDienTuYSinh_22DTV_CLC1.pptx`](22207056_DoAnDienTuYSinh_22DTV_CLC1.pptx) | Editable course presentation |
+| [`22207056_DoAnYSinh_LuongHaiLong.mp4`](22207056_DoAnYSinh_LuongHaiLong.mp4) | Recorded demonstration |
+| [`assets/pulse-wave.gif`](assets/pulse-wave.gif) | Animated signal-context visual |
+| [`scripts/render_pulse_wave.py`](scripts/render_pulse_wave.py) | Reproducible visual-generation script |
 
-## Repository Structure
+## Pin assignment
 
-| Path | Reviewer Purpose |
+| Signal | STM32 pin |
 |---|---|
-| `*.ino` | Firmware sketch for the STM32 biomedical monitoring prototype. |
-| `assets/` | Pulse-wave visuals, generated reviewer card, and release images. |
-| `scripts/` | Utility scripts used to render public visual evidence. |
-| `RELEASE_NOTES.md` | Release changelog for the English reviewer guide. |
+| LCD RS | `PB12` |
+| LCD Enable | `PB14` |
+| LCD D4-D7 | `PB15`, `PA8`, `PA9`, `PA10` |
+| MAX30100 | Board I2C pins selected by the STM32duino `Wire` implementation |
 
-## How To Review
+Confirm the board core, voltage levels, pull-up resistors, and module wiring before powering hardware. The repository does not provide a certified electrical design.
 
-- Read the educational scope first so the prototype is not mistaken for a medical product.
-- Inspect the firmware to understand sensor reading, display update, and serial-output flow.
-- Review the pulse-wave visual assets for demonstration context.
-- Use the latest release as the stable portfolio snapshot.
+## Run the firmware
 
-## How To Use Or Inspect Locally
+1. Install Arduino IDE or another STM32duino-compatible build environment.
+2. Install the STM32 board core, `LiquidCrystal`, and a compatible `MAX30100_PulseOximeter` library.
+3. Select the correct STM32F103C8T6 board and upload interface.
+4. Verify the LCD pin mapping and the board's I2C pins.
+5. Upload `stm-max30100-lcd.ino`, then monitor `Serial1` at 115200 baud.
+6. Keep a finger steady on the sensor and allow readings to settle before interpreting the display.
 
-- Open the firmware sketch in Arduino IDE or a compatible STM32duino workflow.
-- Connect the pulse-oximetry sensor through I2C and the LCD1602 through the documented display wiring.
-- Upload to an STM32F103C8T6-compatible board after confirming board support and library dependencies.
-- Use the serial monitor and LCD output for educational validation only.
+## Visual evidence
 
-## Visual Evidence
+<p align="center">
+  <img src="assets/pulse-wave.gif" alt="Animated heart-rate and SpO2 signal-context visual" width="100%" />
+</p>
 
-![Animated English reviewer card.](assets/reviewer-card.svg)
+The animation is explanatory artwork generated by the checked-in script; it is not raw patient data or a validation trace.
 
-*Animated English reviewer card.*
+## Safety and limitations
 
-![Pulse-wave preview for the biomedical prototype.](assets/pulse-wave-preview.png)
-
-*Pulse-wave preview for the biomedical prototype.*
-
-## Release, Tags, And Topics
-
-- Current release target: `reviewer-guide-2026-06-02`.
-- Recommended topic set: `stm32, max30100, pulse-oximeter, lcd1602, i2c, biomedical-electronics, embedded-systems, proteus, firmware, sensor-integration`.
-- Release notes are maintained in [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for stable reviewer traceability.
-- The release archive is intended for HR review, seminar evidence, and academic portfolio verification.
-
-## Contact And Professional Links
-
-| Channel | Link |
-|---|---|
-| GitHub | [https://github.com/lhlizdabezt](https://github.com/lhlizdabezt) |
-| LinkedIn | [https://www.linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
-| Facebook | [https://www.facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
-| Instagram | [https://www.instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
-| YouTube | [https://www.youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
-| TikTok | [https://www.tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
-| Academic Email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
-| Professional Email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Phone | [+84988114708](tel:+84988114708) |
+- Not certified for diagnosis, treatment, clinical monitoring, or safety-critical use.
+- No calibration study, reference-instrument comparison, uncertainty budget, or clinical dataset is included.
+- MAX30100 estimates depend on sensor contact, motion, perfusion, ambient light, and library behavior.
+- The Proteus project and presentation support course review; they do not establish hardware certification.
 
 ## FAQ
 
 | Question | Answer |
 |---|---|
-| Is this a medical device? | No. It is an educational prototype and is not certified for diagnosis, treatment, or clinical monitoring. |
-| Why are MAX30100 and MAX30102 both mentioned? | They belong to the same pulse-oximetry learning context; reviewers should verify the exact sensor module used in the local build. |
-| What is the engineering value? | The project demonstrates embedded sensor integration, display control, timing awareness, and public documentation discipline. |
+| Does this repository use MAX30102? | The checked-in firmware includes `MAX30100_PulseOximeter.h`; the public technical description therefore names MAX30100 only. |
+| Why call the result an estimate? | The repository contains no calibration or clinical-comparison evidence. |
+| What should a reviewer open first? | Start with the firmware, then the presentation, Proteus project, and recorded demonstration. |
 
-## Scope And Boundaries
+<details>
+<summary>Contact and professional links</summary>
 
-- This repository is presented as public engineering portfolio evidence.
-- Claims are intentionally limited to what the repository, report, source files, simulations, or visual assets can support.
-- Public text is written in English (United States) for HR, faculty, and engineering reviewers.
-- SVG text is kept ASCII-safe to reduce rendering errors, mojibake, and missing-glyph blocks.
-- Motion visuals avoid moving dotted paths, curved connector lines, and text-over-line compositions.
+| Channel | Link |
+|---|---|
+| GitHub | [lhlizdabezt](https://github.com/lhlizdabezt) |
+| LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
+| Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
+| Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
+| YouTube | [youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
+| TikTok | [tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
+| Email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn), [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
+| Phone | [+84 988 114 708](tel:+84988114708) |
 
-## Writing Standard
-
-The public README, release notes, captions, and reviewer-facing metadata are written in a restrained IEEE and Harvard-inspired style: concise, evidence-first, technically accurate, and suitable for Electronics and Telecommunications portfolio review.
+</details>

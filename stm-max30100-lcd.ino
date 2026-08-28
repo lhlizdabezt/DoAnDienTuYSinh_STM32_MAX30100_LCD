@@ -2,7 +2,7 @@
 #include <LiquidCrystal.h>
 #include "MAX30100_PulseOximeter.h"
 
-const uint32_t REPORTING_PERIOD_MS = 1000;  // Chu kỳ cập nhật LCD và Serial, đơn vị ms.
+const uint32_t REPORTING_PERIOD_MS = 1000;  // LCD and serial update period in milliseconds.
 
 const int LCD_RS = PB12;
 const int LCD_EN = PB14;
@@ -18,41 +18,41 @@ uint32_t tsLastReport = 0;
 
 void onBeatDetected()
 {
-  Serial1.println("Phat hien nhip tim");
+  Serial1.println("Beat detected");
 }
 
 void setup()
 {
   Serial1.begin(115200);
-  Serial1.println("Khoi dong mach do nhip tim va SpO2");
+  Serial1.println("Starting heart-rate and SpO2 monitor");
 
   lcd.begin(16, 2);
   lcd.setCursor(0, 0);
-  lcd.print("Do nhip tim");
+  lcd.print("Heart and SpO2");
   lcd.setCursor(0, 1);
-  lcd.print("Dang khoi dong");
+  lcd.print("Starting...");
 
   if (!pox.begin()) {
-    Serial1.println("FAILED: kiem tra I2C, nguon va module MAX30100/MAX30102");
+    Serial1.println("FAILED: check I2C, power, and MAX30100 module");
     lcd.clear();
     lcd.setCursor(0, 0);
-    lcd.print("Cam bien loi");
+    lcd.print("Sensor error");
     lcd.setCursor(0, 1);
-    lcd.print("Kiem tra I2C");
+    lcd.print("Check I2C");
 
     for (;;) {
       delay(1000);
     }
   }
 
-  Serial1.println("SUCCESS: cam bien san sang");
+  Serial1.println("SUCCESS: sensor ready");
   pox.setIRLedCurrent(MAX30100_LED_CURR_7_6MA);
 
   pox.setOnBeatDetectedCallback(onBeatDetected);
 
   lcd.clear();
   lcd.setCursor(0, 0);
-  lcd.print("San sang do");
+  lcd.print("Ready");
 }
 
 void loop()

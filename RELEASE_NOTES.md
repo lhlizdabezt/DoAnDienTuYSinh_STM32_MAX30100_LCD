@@ -1,29 +1,19 @@
-# Reviewer-Ready English Portfolio Guide - 2026-06-02
+# v1.2.2 - Firmware and Evidence Correction
 
-## Release Scope
+## Changes
 
-This release refreshes `lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD` for professional portfolio review. It updates the public README, reviewer card, evidence map, contact links, FAQ, local inspection guide, topic guidance, and English release notes.
+- Replaced the generic reviewer template with a firmware-led technical guide.
+- Corrected the public sensor description to MAX30100, matching the checked-in library and source.
+- Translated firmware comments, LCD labels, and serial diagnostics to ASCII-safe US English.
+- Documented the exact display pins, one-second reporting period, 115200-baud diagnostics, and error behavior.
+- Preserved the Proteus project, editable presentation, demonstration video, and generated visual assets.
 
-## What Changed
+## Verification
 
-- Added a complete English reviewer guide aligned with HR, seminar, and engineering review expectations.
-- Added or refreshed `assets/reviewer-card.svg` with ASCII-safe English text and no moving dotted or curved connector lines.
-- Added structured instructions for review, local inspection, professional boundaries, release usage, and FAQ handling.
-- Standardized public contact links for GitHub, LinkedIn, Facebook, Instagram, YouTube, TikTok, email, and phone.
-- Clarified that public claims are limited to repository-backed evidence.
+- Firmware structure and visible output strings were reviewed against `stm-max30100-lcd.ino`.
+- README links and local media references were checked against tracked files.
+- SVG assets were rendered and checked for ASCII safety, clipping, and connector-line interference.
 
-## Reviewer Notes
+## Boundary
 
-- Portfolio track: Biomedical electronics, STM32 firmware, sensor integration, and display evidence.
-- Primary stack: STM32F103C8T6, MAX30100/MAX30102, LCD1602, I2C, GPIO, Arduino IDE or STM32duino, Proteus evidence.
-- Recommended topics: stm32, max30100, pulse-oximeter, lcd1602, i2c, biomedical-electronics, embedded-systems, proteus, firmware, sensor-integration.
-- Public language: English (United States).
-- Visual rule: no moving dotted paths, curved connector lines, or text placed behind moving line graphics.
-
-## Verification Checklist
-
-- README headings, captions, labels, and tables are in English.
-- SVG reviewer card uses ASCII-safe English text.
-- Visual evidence is linked from repository-local assets when available.
-- Release page can be used as a stable public review snapshot.
-- Repository topics and description should match the professional summary in this release.
+This is an educational biomedical-electronics prototype. It is not calibrated, clinically validated, or certified as a medical device.

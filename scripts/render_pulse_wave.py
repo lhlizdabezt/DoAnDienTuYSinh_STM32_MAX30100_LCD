@@ -56,13 +56,6 @@ def round_rect(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], radius
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
 
-def draw_grid(draw: ImageDraw.ImageDraw) -> None:
-    for x in range(0, W, 48):
-        draw.line((x, 0, x, H), fill=(125, 211, 252, 28), width=1)
-    for y in range(0, H, 40):
-        draw.line((0, y, W, y), fill=(125, 211, 252, 24), width=1)
-
-
 def pulse_points(phase: float) -> list[tuple[int, int]]:
     base_y = 226
     pts: list[tuple[int, int]] = []
@@ -81,10 +74,8 @@ def frame(idx: int) -> Image.Image:
     img = gradient_background().convert("RGBA")
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    draw_grid(draw)
-
-    draw.text((40, 38), "Đồ án Điện tử Y sinh STM32", font=FONT_TITLE, fill="#ffffff")
-    draw.text((42, 84), "MAX30100/MAX30102 đo BPM, SpO2 và hiển thị LCD1602", font=FONT_SUB, fill="#cffafe")
+    draw.text((40, 38), "STM32 MAX30100 Heart-Rate and SpO2 Monitor", font=FONT_TITLE, fill="#ffffff")
+    draw.text((42, 84), "MAX30100 estimates BPM and SpO2; LCD1602 and Serial1 output", font=FONT_SUB, fill="#cffafe")
 
     round_rect(draw, (42, 132, 240, 294), 22, "#0b1220", "#38bdf8", 3)
     round_rect(draw, (66, 158, 216, 222), 10, "#d8f3dc", None)
@@ -99,24 +90,19 @@ def frame(idx: int) -> Image.Image:
     pts = pulse_points(phase)
     for width, color in [(10, (20, 184, 166, 80)), (5, (248, 250, 252, 255))]:
         draw.line(pts, fill=color, width=width, joint="curve")
-    for x, y in pts[::10]:
-        if (x // 10 + idx) % 11 == 0:
-            draw.ellipse((x - 4, y - 4, x + 4, y + 4), fill="#f97316")
-
     chips = [
-        ("STM32F103C8T6", 292, 112, 172, "#2563eb"),
-        ("I2C", 486, 112, 66, "#0f766e"),
-        ("MAX30100 / MAX30102", 574, 112, 228, "#d95319"),
-        ("Serial1 log", 824, 112, 124, "#334155"),
+        ("STM32F103C8T6", 292, 112, 178, "#2563eb"),
+        ("I2C", 488, 112, 68, "#0f766e"),
+        ("MAX30100", 574, 112, 132, "#d95319"),
+        ("Serial1 115200", 724, 112, 194, "#334155"),
     ]
     for text, x, y, w, color in chips:
         round_rect(draw, (x, y, x + w, y + 42), 18, color, None)
         tw = draw.textlength(text, font=FONT_LABEL)
         draw.text((x + (w - tw) / 2, y + 12), text, font=FONT_LABEL, fill="#ffffff")
 
-    draw.text((294, 300), "Kiểm chứng: cảm biến -> I2C -> firmware -> LCD", font=FONT_LABEL, fill="#ffffff")
-    draw.text((294, 324), "Bằng chứng: video demo, Proteus, release assets.", font=FONT_SMALL, fill="#cffafe")
-    draw.text((646, 324), "Không thay thế thiết bị y tế được kiểm định.", font=FONT_SMALL, fill="#cffafe")
+    draw.text((294, 300), "Evidence: sensor -> I2C -> firmware -> LCD and Serial1", font=FONT_LABEL, fill="#ffffff")
+    draw.text((294, 324), "Educational estimate only; not a certified medical device.", font=FONT_SMALL, fill="#cffafe")
 
     return Image.alpha_composite(img, overlay).convert("P", palette=Image.Palette.ADAPTIVE, colors=128)
 
