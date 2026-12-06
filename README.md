@@ -1,4 +1,4 @@
-# STM32 MAX30100 Heart-Rate and SpO2 Monitor
+# BioHub and STM32 MAX30100 Sensor Monitor
 
 <p align="center">
   <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=github&label=Release" alt="Latest biomedical prototype release" /></a>
@@ -13,7 +13,15 @@
 
 This biomedical-electronics course prototype reads heart-rate and oxygen-saturation estimates from a MAX30100 module, updates a 16x2 LCD once per second, and mirrors results over `Serial1`. It is an educational demonstrator, not a medical device.
 
-## System contract
+## BioHub extension
+
+The November 2026 BioHub extension connects the STM32 and ESP32 through a two-port Python bridge. The PC records five signals to CSV. An ESP32 access point serves a local dashboard for the MAX30100 heart-rate and SpO2 estimates, AHT20 temperature and humidity, and BH1750 illuminance.
+
+[BioHub wiring, firmware, setup, and tests](biohub/README.md) · [BioHub source release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/tag/v1.3.0)
+
+[![BioHub dashboard preview with synthetic readings](biohub/assets/dashboard-preview.png)](biohub/README.md)
+
+## Original STM32 prototype
 
 | Element | Repository evidence |
 |---|---|
@@ -81,17 +89,17 @@ Still from the recorded bench demonstration at 00:02. The demo shows decimal BPM
 
 The illustration uses example values to explain the display sequence. See the [static preview](assets/pulse-wave-preview.png) for a single frame or run `python scripts/render_pulse_wave.py` with Pillow to regenerate both assets.
 
-## Release Downloads
+## Original prototype downloads
 
 | Artifact | Purpose |
 |---|---|
-| [Firmware](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/stm-max30100-lcd.ino) | STM32duino source used by the prototype |
-| [Editable presentation](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/22207056_DoAnDienTuYSinh_22DTV_CLC1.pptx) | Course presentation |
-| [Recorded demonstration](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/22207056_DoAnYSinh_LuongHaiLong.mp4) | Prototype demonstration video |
-| [Proteus project](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/STM32F103C8T6-MAX30100-LCD-2025.pdsprj) | Simulation project |
-| [Source snapshot](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/DoAnDienTuYSinh_STM32_MAX30100_LCD-source-v1.2.4.zip) | Tracked source and supporting artifacts |
-| [Hardware still](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/lcd-hardware-demo.jpg) | Frame from the repository demonstration video |
-| [LCD sequence](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest/download/pulse-wave.gif) | Animated illustration with example values |
+| [Firmware](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/stm-max30100-lcd.ino) | STM32duino source used by the prototype |
+| [Editable presentation](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/22207056_DoAnDienTuYSinh_22DTV_CLC1.pptx) | Course presentation |
+| [Recorded demonstration](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/22207056_DoAnYSinh_LuongHaiLong.mp4) | Prototype demonstration video |
+| [Proteus project](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/STM32F103C8T6-MAX30100-LCD-2025.pdsprj) | Simulation project |
+| [Source snapshot](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/DoAnDienTuYSinh_STM32_MAX30100_LCD-source-v1.2.4.zip) | Tracked source and supporting artifacts |
+| [Hardware still](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/lcd-hardware-demo.jpg) | Frame from the repository demonstration video |
+| [LCD sequence](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/download/v1.2.4/pulse-wave.gif) | Animated illustration with example values |
 
 ## Safety and limitations
 
@@ -106,7 +114,7 @@ The illustration uses example values to explain the display sequence. See the [s
 |---|---|
 | Does this repository use MAX30102? | The checked-in firmware includes `MAX30100_PulseOximeter.h`; the public technical description therefore names MAX30100 only. |
 | Why call the result an estimate? | The repository contains no calibration or clinical-comparison evidence. |
-| What should a reviewer open first? | Start with the firmware, then the presentation, Proteus project, and recorded demonstration. |
+| What should a reviewer open first? | Start with the BioHub setup guide for the five-channel extension or the original firmware and demonstration for the standalone STM32 monitor. |
 
 <details>
 <summary>Contact and professional links</summary>

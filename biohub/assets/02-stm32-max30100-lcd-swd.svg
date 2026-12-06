@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="968" viewBox="0 0 1440 968" role="img" aria-labelledby="title desc">
+<title id="title">STM32 / MAX30100, LCD, and SWD</title><desc id="desc">Match the board labels and connect all STM32-side grounds.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="968" rx="0" fill="#f6f7fb" stroke="none"/>
+<rect x="0" y="0" width="1440" height="157" rx="0" fill="#fce7f0" stroke="none"/>
+<text x="56" y="36" fill="#a42157" font-size="16" font-weight="700" text-anchor="start">BIOHUB  /  BIOMEDICAL ELECTRONICS</text>
+<text x="56" y="90" fill="#212139" font-size="43" font-weight="700" text-anchor="start">STM32 / MAX30100, LCD, and SWD</text>
+<text x="57" y="125" fill="#475569" font-size="21" font-weight="400" text-anchor="start">Match the board labels and connect all STM32-side grounds.</text>
+<polyline points="56,899 1384,899" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56" y="932" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Faculty of Electronics and Telecommunications / University of Science, VNUHCM</text>
+<text x="1384" y="932" fill="#a42157" font-size="16" font-weight="700" text-anchor="end">FIGURE 02</text>
+<rect x="56" y="184" width="578" height="240" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="77" y="218" fill="#212139" font-size="23" font-weight="700" text-anchor="start">I2C1 bus / 0x57</text>
+<text x="77" y="246" fill="#475569" font-size="16" font-weight="700" text-anchor="start">BLUE PILL</text>
+<text x="613" y="246" fill="#475569" font-size="16" font-weight="700" text-anchor="end">MODULE MAX30100</text>
+<text x="77" y="276" fill="#212139" font-size="18" font-weight="700" text-anchor="start">3V3</text>
+<text x="613" y="276" fill="#212139" font-size="18" font-weight="400" text-anchor="end">VCC / VIN (1)</text>
+<polyline points="277,270 413,270" fill="none" stroke="#b42340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="270" r="5.5" fill="#b42340"/>
+<circle cx="413" cy="270" r="5.5" fill="#b42340"/>
+<text x="77" y="316" fill="#212139" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<text x="613" y="316" fill="#212139" font-size="18" font-weight="400" text-anchor="end">GND</text>
+<polyline points="277,310 413,310" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="310" r="5.5" fill="#334155"/>
+<circle cx="413" cy="310" r="5.5" fill="#334155"/>
+<text x="77" y="356" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PB7 / SDA</text>
+<text x="613" y="356" fill="#212139" font-size="18" font-weight="400" text-anchor="end">SDA</text>
+<polyline points="277,350 413,350" fill="none" stroke="#087044" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="350" r="5.5" fill="#087044"/>
+<circle cx="413" cy="350" r="5.5" fill="#087044"/>
+<text x="77" y="396" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PB6 / SCL</text>
+<text x="613" y="396" fill="#212139" font-size="18" font-weight="400" text-anchor="end">SCL</text>
+<polyline points="277,390 413,390" fill="none" stroke="#925300" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="390" r="5.5" fill="#925300"/>
+<circle cx="413" cy="390" r="5.5" fill="#925300"/>
+<rect x="56" y="432" width="578" height="200" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="77" y="466" fill="#212139" font-size="23" font-weight="700" text-anchor="start">SWD firmware programming</text>
+<text x="77" y="494" fill="#475569" font-size="16" font-weight="700" text-anchor="start">BLUE PILL</text>
+<text x="613" y="494" fill="#475569" font-size="16" font-weight="700" text-anchor="end">ST-LINK/V2</text>
+<text x="77" y="524" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PA13 / SWDIO</text>
+<text x="613" y="524" fill="#212139" font-size="18" font-weight="400" text-anchor="end">SWDIO / TMS</text>
+<polyline points="277,518 413,518" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="518" r="5.5" fill="#6d28d9"/>
+<circle cx="413" cy="518" r="5.5" fill="#6d28d9"/>
+<text x="77" y="564" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PA14 / SWCLK</text>
+<text x="613" y="564" fill="#212139" font-size="18" font-weight="400" text-anchor="end">SWCLK / TCK</text>
+<polyline points="277,558 413,558" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="558" r="5.5" fill="#6d28d9"/>
+<circle cx="413" cy="558" r="5.5" fill="#6d28d9"/>
+<text x="77" y="604" fill="#212139" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<text x="613" y="604" fill="#212139" font-size="18" font-weight="400" text-anchor="end">GND</text>
+<polyline points="277,598 413,598" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="598" r="5.5" fill="#334155"/>
+<circle cx="413" cy="598" r="5.5" fill="#334155"/>
+<rect x="660" y="184" width="724" height="560" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="681" y="218" fill="#212139" font-size="23" font-weight="700" text-anchor="start">LCD1602 / 4-bit mode</text>
+<text x="681" y="246" fill="#475569" font-size="16" font-weight="700" text-anchor="start">BLUE PILL / CIRCUIT</text>
+<text x="1363" y="246" fill="#475569" font-size="16" font-weight="700" text-anchor="end">LCD 1602</text>
+<text x="681" y="276" fill="#212139" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<text x="1363" y="276" fill="#212139" font-size="18" font-weight="400" text-anchor="end">1 / VSS</text>
+<polyline points="954,270 1090,270" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="270" r="5.5" fill="#334155"/>
+<circle cx="1090" cy="270" r="5.5" fill="#334155"/>
+<text x="681" y="316" fill="#212139" font-size="18" font-weight="700" text-anchor="start">5 V from Blue Pill USB</text>
+<text x="1363" y="316" fill="#212139" font-size="18" font-weight="400" text-anchor="end">2 / VDD</text>
+<polyline points="954,310 1090,310" fill="none" stroke="#b42340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="310" r="5.5" fill="#b42340"/>
+<circle cx="1090" cy="310" r="5.5" fill="#b42340"/>
+<text x="681" y="356" fill="#212139" font-size="18" font-weight="700" text-anchor="start">10 kohm potentiometer wiper</text>
+<text x="1363" y="356" fill="#212139" font-size="18" font-weight="400" text-anchor="end">3 / VO</text>
+<polyline points="954,350 1090,350" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="350" r="5.5" fill="#6d28d9"/>
+<circle cx="1090" cy="350" r="5.5" fill="#6d28d9"/>
+<text x="681" y="396" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PB12</text>
+<text x="1363" y="396" fill="#212139" font-size="18" font-weight="400" text-anchor="end">4 / RS</text>
+<polyline points="954,390 1090,390" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="390" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="390" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="436" fill="#212139" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<text x="1363" y="436" fill="#212139" font-size="18" font-weight="400" text-anchor="end">5 / R/W</text>
+<polyline points="954,430 1090,430" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="430" r="5.5" fill="#334155"/>
+<circle cx="1090" cy="430" r="5.5" fill="#334155"/>
+<text x="681" y="476" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PB14</text>
+<text x="1363" y="476" fill="#212139" font-size="18" font-weight="400" text-anchor="end">6 / E</text>
+<polyline points="954,470 1090,470" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="470" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="470" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="516" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PB15</text>
+<text x="1363" y="516" fill="#212139" font-size="18" font-weight="400" text-anchor="end">11 / D4</text>
+<polyline points="954,510 1090,510" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="510" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="510" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="556" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PA8</text>
+<text x="1363" y="556" fill="#212139" font-size="18" font-weight="400" text-anchor="end">12 / D5</text>
+<polyline points="954,550 1090,550" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="550" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="550" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="596" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PA9</text>
+<text x="1363" y="596" fill="#212139" font-size="18" font-weight="400" text-anchor="end">13 / D6</text>
+<polyline points="954,590 1090,590" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="590" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="590" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="636" fill="#212139" font-size="18" font-weight="700" text-anchor="start">PA10</text>
+<text x="1363" y="636" fill="#212139" font-size="18" font-weight="400" text-anchor="end">14 / D7</text>
+<polyline points="954,630 1090,630" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="630" r="5.5" fill="#1d4ed8"/>
+<circle cx="1090" cy="630" r="5.5" fill="#1d4ed8"/>
+<text x="681" y="676" fill="#212139" font-size="18" font-weight="700" text-anchor="start">5 V through R if needed (2)</text>
+<text x="1363" y="676" fill="#212139" font-size="18" font-weight="400" text-anchor="end">15 / A / LED+</text>
+<polyline points="954,670 1090,670" fill="none" stroke="#b42340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="670" r="5.5" fill="#b42340"/>
+<circle cx="1090" cy="670" r="5.5" fill="#b42340"/>
+<text x="681" y="716" fill="#212139" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<text x="1363" y="716" fill="#212139" font-size="18" font-weight="400" text-anchor="end">16 / K / LED-</text>
+<polyline points="954,710 1090,710" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="954" cy="710" r="5.5" fill="#334155"/>
+<circle cx="1090" cy="710" r="5.5" fill="#334155"/>
+<text x="77" y="663" fill="#212139" font-size="18" font-weight="400" text-anchor="start">Wire the potentiometer ends to 5 V and ground.</text>
+<text x="77" y="691" fill="#212139" font-size="17" font-weight="400" text-anchor="start">Leave LCD D0-D3 and MAX30100 INT disconnected.</text>
+<text x="77" y="716" fill="#212139" font-size="17" font-weight="400" text-anchor="start">Connect Blue Pill Micro-USB to the PC. Set BOOT0 = 0.</text>
+<rect x="56" y="758" width="1328" height="120" rx="16" fill="#fff7fb" stroke="#f2c8da"/>
+<text x="80" y="794" fill="#a42157" font-size="21" font-weight="700" text-anchor="start">Power and pin checks</text>
+<text x="80" y="824" fill="#212139" font-size="18" font-weight="400" text-anchor="start">(1) Use a MAX30100 breakout rated for a 3.3 V supply. Verify module pinout and I2C pull-ups.</text>
+<text x="80" y="852" fill="#212139" font-size="18" font-weight="400" text-anchor="start">(2) Check LCD backlight current and resistance. Keep programmer 3.3 V OUT disconnected when the Blue Pill uses USB power.</text>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="942" viewBox="0 0 1440 942" role="img" aria-labelledby="title desc">
+<title id="title">System connections</title><desc id="desc">SWD programming, two micro-USB data cables, and a local dashboard</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="942" rx="0" fill="#f6f7fb" stroke="none"/>
+<rect x="0" y="0" width="1440" height="157" rx="0" fill="#fce7f0" stroke="none"/>
+<text x="56" y="36" fill="#a42157" font-size="16" font-weight="700" text-anchor="start">BIOHUB  /  BIOMEDICAL ELECTRONICS</text>
+<text x="56" y="90" fill="#212139" font-size="43" font-weight="700" text-anchor="start">System connections</text>
+<text x="57" y="125" fill="#475569" font-size="21" font-weight="400" text-anchor="start">SWD programming, two micro-USB data cables, and a local dashboard</text>
+<polyline points="56,873 1384,873" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56" y="906" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Faculty of Electronics and Telecommunications / University of Science, VNUHCM</text>
+<text x="1384" y="906" fill="#a42157" font-size="16" font-weight="700" text-anchor="end">FIGURE 01</text>
+<rect x="507" y="190" width="426" height="111" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="531" y="226" fill="#212139" font-size="25" font-weight="700" text-anchor="start">Windows PC</text>
+<text x="531" y="258" fill="#475569" font-size="18" font-weight="400" text-anchor="start">BioHub bridges two USB streams and logs CSV</text>
+<rect x="56" y="399" width="294" height="126" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="80" y="435" fill="#212139" font-size="25" font-weight="700" text-anchor="start">ST-LINK/V2</text>
+<text x="80" y="467" fill="#475569" font-size="18" font-weight="400" text-anchor="start">USB from PC to programmer</text>
+<text x="80" y="493" fill="#475569" font-size="18" font-weight="400" text-anchor="start">SWD to Blue Pill</text>
+<rect x="400" y="399" width="350" height="126" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="424" y="435" fill="#212139" font-size="25" font-weight="700" text-anchor="start">STM32 Blue Pill</text>
+<text x="424" y="467" fill="#475569" font-size="18" font-weight="400" text-anchor="start">On-board Micro-USB</text>
+<text x="424" y="493" fill="#475569" font-size="18" font-weight="400" text-anchor="start">USB CDC / 115200 bit/s</text>
+<rect x="970" y="399" width="414" height="126" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="994" y="435" fill="#212139" font-size="25" font-weight="700" text-anchor="start">ESP32-S / 38-pin board</text>
+<text x="994" y="467" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Micro-USB port on the ESP32</text>
+<text x="994" y="493" fill="#475569" font-size="18" font-weight="400" text-anchor="start">USB-UART / 115200 bit/s</text>
+<polyline points="539,301 539,336 206,336 206,399" fill="none" stroke="#6d28d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="613,301 613,399" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="830,301 830,336 1164,336 1164,399" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="350,462 400,462" fill="none" stroke="#6d28d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="219" y="326" fill="#6d28d9" font-size="17" font-weight="700" text-anchor="start">ST-LINK USB</text>
+<text x="625" y="382" fill="#1d4ed8" font-size="17" font-weight="700" text-anchor="start">micro-USB</text>
+<text x="988" y="325" fill="#1d4ed8" font-size="17" font-weight="700" text-anchor="start">Direct Micro-USB</text>
+<rect x="400" y="568" width="350" height="106" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="424" y="604" fill="#212139" font-size="25" font-weight="700" text-anchor="start">MAX30100 + LCD 1602</text>
+<text x="424" y="636" fill="#475569" font-size="18" font-weight="400" text-anchor="start">I2C sensor and 4-bit parallel LCD</text>
+<rect x="970" y="568" width="414" height="106" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="994" y="604" fill="#212139" font-size="25" font-weight="700" text-anchor="start">38P V2 base and sensors</text>
+<text x="994" y="636" fill="#475569" font-size="18" font-weight="400" text-anchor="start">AHT20 and BH1750 share I2C</text>
+<polyline points="575,525 575,568" fill="none" stroke="#087044" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1172,525 1172,568" fill="none" stroke="#087044" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="56" y="568" width="294" height="106" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="80" y="604" fill="#212139" font-size="25" font-weight="700" text-anchor="start">Web browser</text>
+<text x="80" y="636" fill="#475569" font-size="18" font-weight="400" text-anchor="start">http://192.168.4.1/</text>
+<polyline points="970,486 853,486 853,702 203,702 203,674" fill="none" stroke="#a42157" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+<text x="528" y="726" fill="#a42157" font-size="18" font-weight="700" text-anchor="middle">ESP32 Wi-Fi to phone or PC</text>
+<rect x="56" y="751" width="1328" height="92" rx="16" fill="#fff7fb" stroke="#f2c8da"/>
+<text x="80" y="787" fill="#a42157" font-size="21" font-weight="700" text-anchor="start">USB connections</text>
+<text x="80" y="817" fill="#212139" font-size="18" font-weight="400" text-anchor="start">The Blue Pill uses SWD and USB. Connect the ESP32 USB cable to the module on the 38P V2 base.</text>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1045" viewBox="0 0 1440 1045" role="img" aria-labelledby="title desc">
+<title id="title">ESP32 / AHT20 and BH1750</title><desc id="desc">Both sensors share the 3.3 V, 100 kHz I2C bus</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="1045" rx="0" fill="#f6f7fb" stroke="none"/>
+<rect x="0" y="0" width="1440" height="157" rx="0" fill="#fce7f0" stroke="none"/>
+<text x="56" y="36" fill="#a42157" font-size="16" font-weight="700" text-anchor="start">BIOHUB  /  BIOMEDICAL ELECTRONICS</text>
+<text x="56" y="90" fill="#212139" font-size="43" font-weight="700" text-anchor="start">ESP32 / AHT20 and BH1750</text>
+<text x="57" y="125" fill="#475569" font-size="21" font-weight="400" text-anchor="start">Both sensors share the 3.3 V, 100 kHz I2C bus</text>
+<polyline points="56,976 1384,976" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56" y="1009" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Faculty of Electronics and Telecommunications / University of Science, VNUHCM</text>
+<text x="1384" y="1009" fill="#a42157" font-size="16" font-weight="700" text-anchor="end">FIGURE 03</text>
+<rect x="56" y="181" width="446" height="135" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="80" y="217" fill="#212139" font-size="25" font-weight="700" text-anchor="start">ESP32-S on a 38P V2 base</text>
+<text x="80" y="249" fill="#475569" font-size="18" font-weight="400" text-anchor="start">ESP32 Micro-USB to PC</text>
+<text x="80" y="275" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Set the base voltage jumper to 3V3</text>
+<rect x="982" y="181" width="402" height="135" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="1006" y="217" fill="#212139" font-size="25" font-weight="700" text-anchor="start">AHT20 / address 0x38</text>
+<text x="1006" y="249" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Temperature (deg C)</text>
+<text x="1006" y="275" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Relative humidity (% RH)</text>
+<rect x="982" y="508" width="402" height="135" rx="16" fill="white" stroke="#cbd5e1"/>
+<text x="1006" y="544" fill="#212139" font-size="25" font-weight="700" text-anchor="start">BH1750 / address 0x23</text>
+<text x="1006" y="576" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Illuminance (lx)</text>
+<text x="1006" y="602" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Tie ADD / ADDR to GND</text>
+<text x="78" y="362" fill="#212139" font-size="20" font-weight="700" text-anchor="start">3V3 / V @ 3V3</text>
+<text x="1002" y="362" fill="#212139" font-size="20" font-weight="400" text-anchor="start">VDD / VCC / VIN</text>
+<text x="1002" y="683" fill="#212139" font-size="20" font-weight="400" text-anchor="start">VCC</text>
+<polyline points="282,356 974,356" fill="none" stroke="#b42340" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="661,356 661,677 974,677" fill="none" stroke="#b42340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="356" r="5.5" fill="#b42340"/>
+<circle cx="661" cy="356" r="5.5" fill="#b42340"/>
+<circle cx="974" cy="356" r="5.5" fill="#b42340"/>
+<circle cx="974" cy="677" r="5.5" fill="#b42340"/>
+<text x="78" y="401" fill="#212139" font-size="20" font-weight="700" text-anchor="start">GND / G</text>
+<text x="1002" y="401" fill="#212139" font-size="20" font-weight="400" text-anchor="start">GND</text>
+<text x="1002" y="720" fill="#212139" font-size="20" font-weight="400" text-anchor="start">GND</text>
+<polyline points="282,395 974,395" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="720,395 720,714 974,714" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="395" r="5.5" fill="#334155"/>
+<circle cx="720" cy="395" r="5.5" fill="#334155"/>
+<circle cx="974" cy="395" r="5.5" fill="#334155"/>
+<circle cx="974" cy="714" r="5.5" fill="#334155"/>
+<text x="78" y="440" fill="#212139" font-size="20" font-weight="700" text-anchor="start">GPIO21 / D21</text>
+<text x="1002" y="440" fill="#212139" font-size="20" font-weight="400" text-anchor="start">SDA</text>
+<text x="1002" y="757" fill="#212139" font-size="20" font-weight="400" text-anchor="start">SDA</text>
+<polyline points="282,434 974,434" fill="none" stroke="#087044" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="779,434 779,751 974,751" fill="none" stroke="#087044" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="434" r="5.5" fill="#087044"/>
+<circle cx="779" cy="434" r="5.5" fill="#087044"/>
+<circle cx="974" cy="434" r="5.5" fill="#087044"/>
+<circle cx="974" cy="751" r="5.5" fill="#087044"/>
+<text x="78" y="479" fill="#212139" font-size="20" font-weight="700" text-anchor="start">GPIO22 / D22</text>
+<text x="1002" y="479" fill="#212139" font-size="20" font-weight="400" text-anchor="start">SCL</text>
+<text x="1002" y="794" fill="#212139" font-size="20" font-weight="400" text-anchor="start">SCL</text>
+<polyline points="282,473 974,473" fill="none" stroke="#925300" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="838,473 838,788 974,788" fill="none" stroke="#925300" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="473" r="5.5" fill="#925300"/>
+<circle cx="838" cy="473" r="5.5" fill="#925300"/>
+<circle cx="974" cy="473" r="5.5" fill="#925300"/>
+<circle cx="974" cy="788" r="5.5" fill="#925300"/>
+<rect x="56" y="828" width="1328" height="120" rx="16" fill="#fff7fb" stroke="#f2c8da"/>
+<text x="80" y="864" fill="#a42157" font-size="21" font-weight="700" text-anchor="start">Address pin and pull-ups</text>
+<text x="80" y="894" fill="#212139" font-size="18" font-weight="400" text-anchor="start">Use a shared ground. The firmware accepts BH1750 address 0x5C with ADD pulled high.</text>
+<text x="80" y="922" fill="#212139" font-size="18" font-weight="400" text-anchor="start">Pull SDA and SCL up to 3.3 V. Follow the breakout labels and remove any old sensor at the same address.</text>
+</g>
+</svg>
