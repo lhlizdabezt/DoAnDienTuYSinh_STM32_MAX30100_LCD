@@ -1,3 +1,8 @@
+# v1.3.2 - BioHub Windows installer recipe
+
+- Published the Inno Setup recipe and build steps for a per-user Windows x64 installation of the English BioHub bridge. The release contains the recipe, application, and firmware source.
+- Ran four bridge regression tests, launched the frozen desktop app, and compiled the installer with Inno Setup 6.7.4 on Windows 11.
+
 # v1.3.1 - BioHub setup and bench report
 
 - Added the Board Manager setup procedure for both firmware targets and clarified how to run the public source release.

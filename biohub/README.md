@@ -31,7 +31,7 @@ The AHT20 uses address `0x38`. Remove a DHT20 on the same bus before installing 
 
 ## Start the bridge
 
-The public BioHub release contains firmware and application source. Use the steps below to run the bridge from the source snapshot.
+The public BioHub release contains firmware and application source. Follow the [Windows installer build guide](docs/windows-packaging.md) to create a per-user installer, or use the steps below to run the bridge from source.
 
 1. Open PowerShell in `biohub/` and create the Python environment.
 
