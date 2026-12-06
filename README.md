@@ -17,7 +17,7 @@ This biomedical-electronics course prototype reads heart-rate and oxygen-saturat
 
 The November 2026 BioHub extension connects the STM32 and ESP32 through a two-port Python bridge. The PC records five signals to CSV. An ESP32 access point serves a local dashboard for the MAX30100 heart-rate and SpO2 estimates, AHT20 temperature and humidity, and BH1750 illuminance.
 
-[BioHub wiring, firmware, setup, and tests](biohub/README.md) · [BioHub source release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/tag/v1.3.0)
+[BioHub setup and wiring](biohub/README.md) · [Bench verification report](biohub/docs/bench-verification.md) · [BioHub source release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest)
 
 [![BioHub dashboard preview with synthetic readings](biohub/assets/dashboard-preview.png)](biohub/README.md)
 

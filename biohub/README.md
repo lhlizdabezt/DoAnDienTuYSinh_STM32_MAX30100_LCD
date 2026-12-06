@@ -16,14 +16,22 @@ The dashboard preview uses synthetic readings. The November 27, 2026 bench test 
 | ESP32 Dev Module | I2C at 100 kHz on GPIO21 (SDA) and GPIO22 (SCL), USB-to-UART to the PC, and a local Wi-Fi access point |
 | Windows PC | Python 3.10 or newer, Tkinter, and pySerial for connection handling, forwarding, and CSV export |
 
+### Set up Arduino IDE
+
+Use Arduino IDE 2. Open **File > Preferences** and add the [STM32duino package index](https://raw.githubusercontent.com/stm32duino/BoardManagerFiles/main/package_stmicroelectronics_index.json) and the [Espressif stable package index](https://espressif.github.io/arduino-esp32/package_esp32_index.json) in **Additional Boards Manager URLs**. Install **STM32 MCU based boards** version **2.12.0** and **esp32 by Espressif Systems** version **3.3.5** in **Boards Manager**. Install **LiquidCrystal 1.0.7** and **MAX30100lib 1.2.1** in **Library Manager** for the STM32 sketch.
+
+### Wire and program the boards
+
 1. Disconnect power before wiring. Check the breakout pin labels and confirm that the ESP32 expansion board supplies 3.3 V.
-2. Wire the STM32 using the [MAX30100, LCD, and SWD diagram](assets/02-stm32-max30100-lcd-swd.svg). Program [STM32BioHub.ino](firmware/STM32BioHub/STM32BioHub.ino) with STM32duino 2.12.0, `LiquidCrystal` 1.0.7, and `MAX30100lib` 1.2.1. Select the Blue Pill F103C8, enable generic USB CDC, and use ST-LINK over SWD.
-3. Wire the ESP32 using the [AHT20 and BH1750 diagram](assets/03-esp32-aht20-bh1750.svg). Use the ESP32 Arduino core 3.3.5 and select **ESP32 Dev Module**. Upload [ESP32Hub.ino](firmware/ESP32Hub/ESP32Hub.ino) through the ESP32 USB port.
+2. Wire the STM32 using the [MAX30100, LCD, and SWD diagram](assets/02-stm32-max30100-lcd-swd.svg). Open [STM32BioHub.ino](firmware/STM32BioHub/STM32BioHub.ino). Select **Generic STM32F1 series** and **BluePill F103C8**, enable generic USB CDC, and use ST-LINK over SWD.
+3. Wire the ESP32 using the [AHT20 and BH1750 diagram](assets/03-esp32-aht20-bh1750.svg). Select **ESP32 Dev Module**, open [ESP32Hub.ino](firmware/ESP32Hub/ESP32Hub.ino), and upload through the ESP32 USB port.
 4. Connect both boards to the PC with data-capable USB cables. Close any serial monitors before starting the bridge.
 
 The AHT20 uses address `0x38`. Remove a DHT20 on the same bus before installing the AHT20. The BH1750 uses `0x23` with ADD pulled low and `0x5C` with ADD pulled high. Verify pull-up voltage and the wiring for your specific breakout.
 
 ## Start the bridge
+
+The public BioHub release contains firmware and application source. Use the steps below to run the bridge from the source snapshot.
 
 1. Open PowerShell in `biohub/` and create the Python environment.
 
@@ -47,7 +55,7 @@ python -m venv .venv
 
 USB serial links use 115200 bit/s, 8N1, and newline-delimited frames. The PC forwards vital signs to the ESP32 as `VITALS,1,<bpm>,<spo2>,<status>`. The browser polls `GET /api/telemetry` about once per second. Missing values appear as `null` in JSON and blank fields in CSV. After 4.5 seconds without a valid forwarded frame, the ESP32 expires the pulse-oximeter values while the environmental channels continue updating.
 
-The November bench session confirmed five-channel acquisition and logging, loss of stale STM32 readings after the bridge stopped, and link recovery after restart. The operator observed both pulse-oximeter readings on the LCD. The four Python regression tests cover serial parsing, overflow handling, CSV forwarding and expiration, and zero as a valid lux value.
+The [November 27 bench verification report](docs/bench-verification.md) records the successful five-channel CSV run, stale-reading expiration, and link recovery after restart. The four Python regression tests cover serial parsing, overflow handling, CSV forwarding and expiration, and zero as a valid lux value.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
@@ -68,6 +76,7 @@ BioHub is a biomedical electronics teaching prototype. The bench checks establis
 
 - [ESP32 Arduino Wi-Fi API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html)
 - [ESP32 Arduino I2C API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/i2c.html)
-- [STM32 Arduino core](https://github.com/stm32duino/Arduino_Core_STM32)
+- [Arduino ESP32 installation](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
+- [STM32duino installation](https://github.com/stm32duino/Arduino_Core_STM32/wiki/Getting-Started)
 - [MAX30100 Arduino library](https://github.com/oxullo/Arduino-MAX30100)
 - [pySerial API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html)

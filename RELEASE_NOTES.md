@@ -1,3 +1,9 @@
+# v1.3.1 - BioHub setup and bench report
+
+- Added the Board Manager setup procedure for both firmware targets and clarified how to run the public source release.
+- Published the November 27, 2026 bench verification report in English. The report identifies the checks performed and separates bench observations from sensor calibration.
+- Re-ran all four Python bridge tests against the published source.
+
 # v1.3.0 - BioHub sensor bridge and dashboard
 
 - Adds the November 2026 BioHub source for STM32 MAX30100/LCD, ESP32 AHT20 and BH1750, and the Windows Python bridge.
