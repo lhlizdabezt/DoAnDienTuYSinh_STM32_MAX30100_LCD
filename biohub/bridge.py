@@ -51,7 +51,7 @@ def number(value, minimum, maximum):
 def read_vitals(line):
     if line == "STATUS:WAIT_FINGER":
         return Vitals()
-    if line.startswith(("FAILED:", "STATUS:SENSOR_ERROR")):
+    if line.startswith("FAILED:") or line == "STATUS:SENSOR_ERROR":
         return Vitals(state="sensor_error")
 
     if line.startswith("{"):
@@ -61,15 +61,19 @@ def read_vitals(line):
             return None
         if not isinstance(data, dict) or not {"bpm", "spo2"} <= data.keys():
             return None
-        if any(value is not None and type(value) not in (int, float) for value in (data["bpm"], data["spo2"])):
-            return None
         bpm = number(data["bpm"], 0.1, 999)
         spo2 = number(data["spo2"], 0.1, 100)
+        if ((data["bpm"] is not None and bpm is None)
+                or (data["spo2"] is not None and spo2 is None)):
+            return None
     else:
         match = LEGACY.fullmatch(line)
         if not match:
             return None
         bpm, spo2 = map(float, match.groups())
+        # The original LCD firmware uses 0 for unavailable readings.
+        if bpm > 999 or spo2 > 100 or 0 < bpm < 0.1 or 0 < spo2 < 0.1:
+            return None
         bpm = number(bpm, 0.1, 999)
         spo2 = number(spo2, 0.1, 100)
 
@@ -83,13 +87,17 @@ def read_snapshot(line):
         data = json.loads(line[5:])
     except (ValueError, RecursionError):
         return None
-    if not isinstance(data, dict) or data.get("v") != 1 or not set(ENV_FIELDS) <= data.keys():
+    if (not isinstance(data, dict) or type(data.get("v")) is not int
+            or data["v"] != 1 or not set(ENV_FIELDS) <= data.keys()):
         return None
-    return {
+    fields = {
         "temperature_c": number(data["temperature_c"], -50, 150),
         "humidity_rh": number(data["humidity_rh"], 0, 100),
         "illuminance_lx": number(data["illuminance_lx"], 0, 55000),
     }
+    if any(data[key] is not None and fields[key] is None for key in ENV_FIELDS):
+        return None
+    return fields
 
 
 class LineBuffer:
@@ -155,7 +163,8 @@ class SerialLink:
         if self.port is None:
             return False
         try:
-            self.port.write(message)
+            if self.port.write(message) != len(message):
+                raise serial.SerialException("Incomplete serial write")
             return True
         except (serial.SerialException, OSError) as error:
             self.disconnect(now, error)
@@ -190,7 +199,7 @@ class Bridge(threading.Thread):
     def __init__(self, stm_port, esp_port, *, record=True, directory=DATA_DIRECTORY):
         super().__init__(daemon=True)
         if not stm_port or not esp_port or stm_port.upper() == esp_port.upper():
-            raise ValueError("Chọn hai cổng COM khác nhau cho STM32 và ESP32.")
+            raise ValueError("Select different COM ports for the STM32 and ESP32.")
         # STM32duino gates CDC output on host DTR. Keep ESP32's reset lines low.
         self.stm = SerialLink(stm_port, assert_dtr=True)
         self.esp = SerialLink(esp_port)
@@ -209,17 +218,20 @@ class Bridge(threading.Thread):
         vitals = ap = environment = None
         last_stm = last_esp = -math.inf
         next_hello = next_log = 0.0
-        pending = False
         esp_confirmed = wifi_failed = False
         try:
             while not self.stop_requested.is_set():
                 now = time.monotonic()
+                # The ESP32 timestamps receipt. A new INFO reply cannot make
+                # an earlier STM32 measurement fresh again.
+                new_sample = None
                 for line in self.stm.read(now):
                     sample = read_vitals(line)
                     if sample is not None:
-                        vitals, last_stm, pending = sample, now, True
+                        vitals = new_sample = sample
+                        last_stm = now
                 if not self.stm.port or now - last_stm >= FRESH_SECONDS:
-                    vitals, pending = None, False
+                    vitals = new_sample = None
 
                 for line in self.esp.read(now):
                     match = AP_INFO.fullmatch(line)
@@ -227,7 +239,6 @@ class Bridge(threading.Thread):
                         esp_confirmed = True
                         wifi_failed = not match
                         ap = match.groups() if match else None
-                        pending = vitals is not None
                     snapshot = read_snapshot(line)
                     if snapshot is not None:
                         environment, last_esp = snapshot, now
@@ -235,12 +246,13 @@ class Bridge(threading.Thread):
                     if now >= next_hello:
                         self.esp.write(b"BIOHUB,INFO?\n", now)
                         next_hello = now + (8.0 if esp_confirmed else 2.0)
-                    if esp_confirmed and pending and vitals is not None and self.esp.write(vitals.packet(), now):
-                        pending = False
+                    if esp_confirmed and new_sample is not None:
+                        self.esp.write(new_sample.packet(), now)
                 if not self.esp.port or now - last_esp >= FRESH_SECONDS:
                     environment = None
                 if not self.esp.port:
                     esp_confirmed = wifi_failed = False
+                    next_hello = 0.0
                     ap = None
 
                 if self.record and not csv_error and now >= next_log and (vitals or environment is not None):

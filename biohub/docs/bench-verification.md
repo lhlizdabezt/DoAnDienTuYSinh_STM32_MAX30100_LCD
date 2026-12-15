@@ -19,6 +19,6 @@ It checked firmware programming, transport over both USB links, CSV logging, and
 1. Connect both sensor boards as shown in the [setup guide](../README.md) and start the PC bridge with session CSV recording enabled.
 2. Open `http://192.168.4.1/api/telemetry` from a device connected to the ESP32 access point. Compare the five displayed fields with the session CSV and verify that each field uses the documented units.
 3. Stop the PC bridge while leaving the ESP32 powered. Allow at least 4.5 seconds for forwarded vitals to expire and one refresh interval for the dashboard to update. Confirm that the two vital fields become empty while environmental updates continue. Restart the bridge and confirm that the vitals return.
-4. Run [the four bridge regression tests](../test_bridge.py) from the `biohub` folder with `python -m unittest -v`.
+4. Run [the current bridge regression tests](../test_bridge.py) from the `biohub` folder with `python -m unittest -v`.
 
 The bench session covered one hardware setup and one Windows 11 system. Sensor calibration, comparison with reference instruments, clinical performance, and installation on a separate clean Windows system were outside its scope. The values in the repository dashboard preview are synthetic.

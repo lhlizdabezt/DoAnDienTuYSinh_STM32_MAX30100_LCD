@@ -1,27 +1,22 @@
-# BioHub and STM32 MAX30100 Sensor Monitor
+# BioHub sensor monitor
 
-<p align="center">
-  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=github&label=Release" alt="Latest biomedical prototype release" /></a>
-  <a href="https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD?style=for-the-badge&logo=git&label=Tag" alt="Latest repository tag" /></a>
-  <img src="https://img.shields.io/badge/MCU-STM32F103C8T6-0f766e?style=for-the-badge" alt="STM32F103C8T6 microcontroller" />
-  <img src="https://img.shields.io/badge/Sensor-MAX30100-2563eb?style=for-the-badge" alt="MAX30100 pulse-oximetry sensor" />
-</p>
+The STM32 estimates heart rate and oxygen saturation with a MAX30100. A Python bridge forwards the values to an ESP32 and records five channels to CSV. The ESP32 reads temperature, humidity, and illuminance from the AHT20 and BH1750 and serves a local Wi-Fi dashboard.
 
-<p align="center">
-  <img src="assets/project-hero.svg" alt="STM32 MAX30100 educational monitor overview" width="100%" />
-</p>
+[Setup and wiring](biohub/) · [Source download](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest) · [Windows installer build](biohub/docs/windows-packaging.md) · [Original STM32 project](#original-stm32-prototype)
 
-This biomedical-electronics course prototype reads heart-rate and oxygen-saturation estimates from a MAX30100 module, updates a 16x2 LCD once per second, and mirrors results over `Serial1`. It is an educational demonstrator, not a medical device.
+[![BioHub dashboard with five synthetic readings](biohub/assets/dashboard-preview.png)](biohub/)
 
-## BioHub extension
+The dashboard preview uses synthetic values. This is a classroom prototype for studying data acquisition and serial communication.
 
-The November 2026 BioHub extension connects the STM32 and ESP32 through a two-port Python bridge. The PC records five signals to CSV. An ESP32 access point serves a local dashboard for the MAX30100 heart-rate and SpO2 estimates, AHT20 temperature and humidity, and BH1750 illuminance.
+## What happens when the STM32 stops reporting?
 
-[BioHub setup and wiring](biohub/README.md) · [Windows installer build](biohub/docs/windows-packaging.md) · [Bench verification report](biohub/docs/bench-verification.md) · [BioHub source release](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/releases/latest)
+The ESP32 clears both incoming estimates 4.5 seconds after the last accepted frame. The three local channels continue updating. The [November 2026 bench record](biohub/docs/bench-verification.md) documents that behavior after the PC bridge stopped.
 
-[![BioHub dashboard preview with synthetic readings](biohub/assets/dashboard-preview.png)](biohub/README.md)
+The revised bridge also handles a different case. If the bridge stays open while the STM32 falls silent, a Wi-Fi information response can no longer trigger a retransmission of an old reading. The [offline test record](biohub/docs/serial-check.pdf) shows the timing. Run the [Python and C++ checks](biohub/README.md#check-the-serial-protocol-without-boards) to reproduce the simulated sequence.
 
 ## Original STM32 prototype
+
+The earlier standalone sketch reads the MAX30100, updates a 16 × 2 LCD once per second, and mirrors results over `Serial1`. BioHub adds USB CDC and the separate ESP32 link.
 
 | Element | Repository evidence |
 |---|---|
@@ -42,7 +37,7 @@ Initialize Serial1 and LCD
         -> update LCD1602 and Serial1
 ```
 
-The firmware stops in a visible error state if sensor initialization fails. The callback reports detected beats; it does not perform clinical alarm logic.
+The firmware stops in a visible error state if sensor initialization fails. The callback reports detected beats. The prototype has no clinical alarm function.
 
 ## Repository map
 
@@ -106,28 +101,14 @@ The illustration uses example values to explain the display sequence. See the [s
 - Not certified for diagnosis, treatment, clinical monitoring, or safety-critical use.
 - No calibration study, reference-instrument comparison, uncertainty budget, or clinical dataset is included.
 - MAX30100 estimates depend on sensor contact, motion, perfusion, ambient light, and library behavior.
-- The Proteus project and presentation support course review; they do not establish hardware certification.
+- The Proteus project and presentation document the original coursework.
 
 ## FAQ
 
 | Question | Answer |
 |---|---|
-| Does this repository use MAX30102? | The checked-in firmware includes `MAX30100_PulseOximeter.h`; the public technical description therefore names MAX30100 only. |
+| Does this repository use MAX30102? | The firmware uses the MAX30100 module and its `MAX30100_PulseOximeter.h` library. |
 | Why call the result an estimate? | The repository contains no calibration or clinical-comparison evidence. |
 | What should a reviewer open first? | Start with the BioHub setup guide for the five-channel extension or the original firmware and demonstration for the standalone STM32 monitor. |
 
-<details>
-<summary>Contact and professional links</summary>
-
-| Channel | Link |
-|---|---|
-| GitHub | [lhlizdabezt](https://github.com/lhlizdabezt) |
-| LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
-| Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
-| Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
-| YouTube | [youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
-| TikTok | [tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
-| Email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn), [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Phone | [+84 988 114 708](tel:+84988114708) |
-
-</details>
+[Luong Hai Long](https://github.com/lhlizdabezt) · [LinkedIn](https://www.linkedin.com/in/lhlizdabezt)

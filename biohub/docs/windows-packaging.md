@@ -5,7 +5,7 @@ The Windows x64 recipe packages the BioHub desktop bridge for a per-user install
 1. Open PowerShell in the repository root. Set the version to the GitHub release tag without its leading v. Adjust the compiler path to match your Inno Setup installation.
 
    ```powershell
-   $version = '1.3.2'
+   $version = '1.3.3'
    $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
    $build = Join-Path $env:TEMP ("BioHub-build-" + [guid]::NewGuid())
    New-Item -ItemType Directory -Path $build | Out-Null

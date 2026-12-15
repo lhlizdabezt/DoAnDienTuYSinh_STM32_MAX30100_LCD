@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import bridge
 
@@ -37,8 +37,118 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(sample["illuminance_lx"], 0)
         self.assertIsNone(bridge.read_snapshot('SNAP {"v":1,"bpm":82}'))
 
+    def test_snapshot_requires_integer_version_and_numeric_or_null_fields(self):
+        raw = ESP_SNAPSHOT.decode().strip()
+        for version in ("true", "1.0", '"1"', "2"):
+            with self.subTest(version=version):
+                self.assertIsNone(bridge.read_snapshot(raw.replace('"v":1', '"v":' + version)))
+        for value in ('"26.2"', "true", "NaN", "Infinity", "1e999", "151"):
+            with self.subTest(value=value):
+                self.assertIsNone(bridge.read_snapshot(raw.replace("26.2", value)))
+        missing = bridge.read_snapshot(raw.replace("26.2", "null"))
+        self.assertIsNone(missing["temperature_c"])
+        self.assertEqual(missing["humidity_rh"], 58.5)
+
+    def test_invalid_vitals_do_not_count_as_new_readings(self):
+        for value in ("NaN", "Infinity", "-5", "1000", "1e999"):
+            with self.subTest(value=value):
+                self.assertIsNone(bridge.read_vitals('{"bpm":' + value + ',"spo2":98}'))
+        self.assertIsNone(bridge.read_vitals("BPM=0.01 | SpO2=98%"))
+        self.assertIsNone(bridge.read_vitals("STATUS:SENSOR_ERROR_OLD"))
+        self.assertEqual(bridge.read_vitals('{"bpm":80,"spo2":null}').bpm, 80)
+        self.assertEqual(bridge.read_vitals("STATUS:SENSOR_ERROR").state, "sensor_error")
+
 
 class BridgeTests(unittest.TestCase):
+    def test_distinct_ports_required(self):
+        for stm, esp in (("", "ESP"), ("STM", ""), ("COM9", "com9")):
+            with self.subTest(stm=stm, esp=esp):
+                with self.assertRaisesRegex(ValueError, "different COM ports"):
+                    bridge.Bridge(stm, esp)
+
+    def test_short_write_disconnects_the_serial_link(self):
+        link = bridge.SerialLink("ESP")
+        port = Mock()
+        port.write.return_value = 2
+        link.port = port
+        self.assertFalse(link.write(b"BIOHUB,INFO?\n", 12.0))
+        self.assertIsNone(link.port)
+        self.assertEqual(link.retry_at, 14.0)
+        port.close.assert_called_once()
+
+    def replay(self, events):
+        """Execute one bridge loop per event on a simulated clock."""
+        worker = bridge.Bridge("STM", "ESP", record=False)
+        clock, sent, views = Mock(), [], []
+        worker.stm.port = Mock()
+        worker.esp.port = Mock()
+
+        def send(message, now):
+            sent.append((now, message))
+            return True
+
+        worker.esp.write = send
+
+        def advance(_):
+            views.append(worker.view)
+            if len(views) == len(events):
+                worker.stop()
+
+        worker.stop_requested.wait = advance
+        clock.monotonic.side_effect = [t for t, _, _ in events]
+        worker.stm.read = Mock(side_effect=[lines for _, lines, _ in events])
+        worker.esp.read = Mock(side_effect=[lines for _, _, lines in events])
+        with patch.object(bridge, "time", clock):
+            worker.run()
+        return [(t, m) for t, m in sent if m.startswith(b"VITALS,")], views
+
+    def test_periodic_info_does_not_refresh_an_old_sample(self):
+        info = "BIOHUB,1,-,-,-"
+        sample = '{"bpm":72,"spo2":99}'
+        sent, views = self.replay([
+            (0.0, [], [info]),
+            (5.0, [sample], []),
+            (8.0, [], []),
+            (8.04, [], [info]),
+            (9.50, [], [ESP_SNAPSHOT.decode().strip()]),
+            (10.0, [sample], []),
+        ])
+        self.assertEqual(sent, [(5.0, b"VITALS,1,72.0,99.0,ok\n"),
+                                (10.0, b"VITALS,1,72.0,99.0,ok\n")])
+        self.assertIsNone(views[4].vitals)
+        self.assertEqual(views[4].environment["illuminance_lx"], 0)
+
+    def test_late_confirmation_waits_for_a_new_frame(self):
+        sent, views = self.replay([
+            (0.0, ['{"bpm":70,"spo2":99}'], []),
+            (4.4, [], ["BIOHUB,1,-,-,-"]),
+            (5.0, ['{"bpm":71,"spo2":99}'], []),
+        ])
+        self.assertEqual(views[0].vitals.bpm, 70)
+        self.assertEqual(sent, [(5.0, b"VITALS,1,71.0,99.0,ok\n")])
+
+    def test_multiple_frames_forward_only_latest(self):
+        sent, views = self.replay([
+            (1.0, ['{"bpm":72,"spo2":98}', 'STATUS:WAIT_FINGER'], ["BIOHUB,1,-,-,-"]),
+            (2.0, ['STATUS:SENSOR_ERROR'], []),
+        ])
+        self.assertEqual(sent, [(1.0, b"VITALS,1,NA,NA,ok\n"),
+                                (2.0, b"VITALS,1,NA,NA,error\n")])
+        self.assertTrue(views[-1].wifi_failed)
+
+    def test_invalid_input_does_not_postpone_expiration(self):
+        valid = ESP_SNAPSHOT.decode().strip()
+        bad = valid.replace('"v":1', '"v":true')
+        sent, views = self.replay([
+            (0.0, ['{"bpm":70,"spo2":99}'], ["BIOHUB,1,-,-,-", valid]),
+            (4.4, ['{"bpm":70,"spo2":Infinity}'], [bad]),
+            (4.5, [], []),
+        ])
+        self.assertEqual(len(sent), 1)
+        self.assertIsNotNone(views[1].vitals)
+        self.assertIsNone(views[2].vitals)
+        self.assertIsNone(views[2].environment)
+
     def test_forward_csv_and_expiration(self):
         sends = []
         modem_lines = {}
@@ -66,6 +176,7 @@ class BridgeTests(unittest.TestCase):
                     inputs["ESP"].append(b"BIOHUB,1,BioHub-ABC123,0123456789abcdef,http://192.168.4.1/\n")
                 else:
                     inputs["ESP"].append(ESP_SNAPSHOT)
+                return len(message)
 
         with (
             TemporaryDirectory() as temp,

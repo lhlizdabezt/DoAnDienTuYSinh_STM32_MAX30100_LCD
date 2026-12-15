@@ -55,11 +55,23 @@ python -m venv .venv
 
 USB serial links use 115200 bit/s, 8N1, and newline-delimited frames. The PC forwards vital signs to the ESP32 as `VITALS,1,<bpm>,<spo2>,<status>`. The browser polls `GET /api/telemetry` about once per second. Missing values appear as `null` in JSON and blank fields in CSV. After 4.5 seconds without a valid forwarded frame, the ESP32 expires the pulse-oximeter values while the environmental channels continue updating.
 
-The [November 27 bench verification report](docs/bench-verification.md) records the successful five-channel CSV run, stale-reading expiration, and link recovery after restart. The four Python regression tests cover serial parsing, overflow handling, CSV forwarding and expiration, and zero as a valid lux value.
+The [November 27 bench verification report](docs/bench-verification.md) records the successful five-channel CSV run, stale-reading expiration, and link recovery after restart. The current bridge sends a vital-sign frame only when it reads a valid STM32 frame in that polling cycle and has confirmed the ESP32 connection. A delayed connection can therefore wait one more reporting interval for the next reading. The PC can still display and log a recent sample while it waits.
+
+## Check the serial protocol without boards
+
+The [test record](docs/serial-check.pdf) follows a simulated frame through an ESP32 information request and the exact 4.5-second expiration boundary. Run the 12 [Python tests](test_bridge.py) from `biohub/` using the environment above.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 ```
+
+To test the receiving side with a C++17 compiler, put `g++` on your PATH and run the following command in the same directory.
+
+```powershell
+.\.venv\Scripts\python.exe tests\check_receiver.py
+```
+
+The [receiver test](tests/check_receiver.py) compiles the serial parser and telemetry functions from [ESP32Hub.ino](firmware/ESP32Hub/ESP32Hub.ino) with a [simulated clock, serial port, and sensor inputs](tests/receiver.cpp). It checks 16 snapshots covering split input, malformed packets, expiration, and the 32-bit millisecond timer wrapping to zero. It uses the host compiler and leaves the hardware untouched. This test does not cover radio performance, sensor calibration, or the board toolchain.
 
 ## Troubleshooting
 

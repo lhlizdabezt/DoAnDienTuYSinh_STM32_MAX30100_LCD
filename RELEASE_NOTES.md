@@ -1,3 +1,11 @@
+# v1.3.3 - Serial forwarding and timeout checks
+
+The Python bridge now waits for a new STM32 frame after a delayed ESP32 connection. Repeated Wi-Fi information replies no longer cause an old measurement to restart the receiver’s timeout. The bridge also rejects malformed numeric fields and reconnects after incomplete writes.
+
+The [test record](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/blob/v1.3.3/biohub/docs/serial-check.pdf) describes 12 Python tests and 16 receiver snapshots with simulated inputs. The original November bench test used BioHub 1.1.0. This revision preserves the board firmware and has only been tested offline.
+
+The download includes the [source and instructions](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/tree/v1.3.3/biohub), wiring diagrams, test code, and Windows packaging recipe.
+
 # v1.3.2 - BioHub Windows installer recipe
 
 - Published the Inno Setup recipe and build steps for a per-user Windows x64 installation of the English BioHub bridge. The release contains the recipe, application, and firmware source.
