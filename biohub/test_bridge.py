@@ -37,6 +37,22 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(sample["illuminance_lx"], 0)
         self.assertIsNone(bridge.read_snapshot('SNAP {"v":1,"bpm":82}'))
 
+    def test_stm32_rejects_duplicate_json_keys_before_forwarding(self):
+        for line in (
+            '{"bpm":73,"bpm":88,"spo2":97}',
+            '{"bpm":72,"spo2":99,"spo2":99}',
+            r'{"bpm":72,"b\u0070m":73,"spo2":99}',
+            '{"bpm":72,"spo2":99,"extra":{"seq":1,"seq":2}}',
+        ):
+            with self.subTest(line=line):
+                self.assertIsNone(bridge.read_vitals(line))
+
+    def test_esp32_rejects_duplicate_version_and_sensor_fields(self):
+        valid = ESP_SNAPSHOT.decode().strip()
+        for field in ('"v":2', '"humidity_rh":0', '"illuminance_lx":0', r'"temperature_\u0063":24'):
+            with self.subTest(field=field):
+                self.assertIsNone(bridge.read_snapshot(valid.replace("{", "{" + field + ",")))
+
     def test_snapshot_requires_integer_version_and_numeric_or_null_fields(self):
         raw = ESP_SNAPSHOT.decode().strip()
         for version in ("true", "1.0", '"1"', "2"):
@@ -148,6 +164,24 @@ class BridgeTests(unittest.TestCase):
         self.assertIsNotNone(views[1].vitals)
         self.assertIsNone(views[2].vitals)
         self.assertIsNone(views[2].environment)
+
+    def test_duplicate_fields_cannot_restart_either_timer(self):
+        valid = ESP_SNAPSHOT.decode().strip()
+        duplicate = valid.replace('"humidity_rh":', '"humidity_rh":2,"humidity_rh":')
+        sent, views = self.replay([
+            (0.0, ['{"bpm":72,"spo2":99}'], ["BIOHUB,1,-,-,-", valid]),
+            (4.4, ['{"bpm":73,"bpm":88,"spo2":97}'], [duplicate]),
+            (4.5, [], []),
+            (5.0, ['{"bpm":76.5,"spo2":98}'], [valid]),
+        ])
+        self.assertEqual(sent, [(0.0, b"VITALS,1,72.0,99.0,ok\n"),
+                                (5.0, b"VITALS,1,76.5,98.0,ok\n")])
+        self.assertEqual(views[1].vitals, views[0].vitals)
+        self.assertEqual(views[1].environment, views[0].environment)
+        self.assertIsNone(views[2].vitals)
+        self.assertIsNone(views[2].environment)
+        self.assertEqual(views[3].vitals.bpm, 76.5)
+        self.assertEqual(views[3].environment, views[0].environment)
 
     def test_forward_csv_and_expiration(self):
         sends = []

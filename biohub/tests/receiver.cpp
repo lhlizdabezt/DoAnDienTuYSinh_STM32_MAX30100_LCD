@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 using std::isfinite;
@@ -39,8 +40,16 @@ struct MockSerial {
 int main() {
     // Each event carries an unsigned millisecond timestamp and a hex payload.
     // An empty payload polls the device without any incoming serial bytes.
+    // Optional ambient readings follow a tab. They replace only the host mocks.
     std::string event;
     while (std::getline(std::cin, event)) {
+        const size_t tab = event.find('\t');
+        if (tab != std::string::npos) {
+            std::istringstream ambient(event.substr(tab + 1));
+            if (!(ambient >> temperatureHumidity.temperature
+                          >> temperatureHumidity.humidity >> light.lux)) return 1;
+            event.resize(tab);
+        }
         const size_t sep = event.find(' ');
         if (sep == std::string::npos || (event.size() - sep - 1) % 2) return 1;
         clock_ms = static_cast<uint32_t>(std::stoul(event.substr(0, sep)));

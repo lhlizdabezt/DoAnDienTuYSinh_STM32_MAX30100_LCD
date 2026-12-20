@@ -10,9 +10,9 @@ The dashboard preview uses synthetic values. This is a classroom prototype for s
 
 ## What happens when the STM32 stops reporting?
 
-The ESP32 clears both incoming estimates 4.5 seconds after the last accepted frame. The three local channels continue updating. The [November 2026 bench record](biohub/docs/bench-verification.md) documents that behavior after the PC bridge stopped.
+The ESP32 clears heart rate and SpO2 when 4.5 seconds have elapsed since the last valid packet. The AHT20 and BH1750 continue supplying temperature, humidity, and illuminance. The [November 2026 bench test](biohub/docs/bench-verification.md) checked this behavior on BioHub 1.1.0 after the operator stopped the PC bridge.
 
-The revised bridge also handles a different case. If the bridge stays open while the STM32 falls silent, a Wi-Fi information response can no longer trigger a retransmission of an old reading. The [offline test record](biohub/docs/serial-check.pdf) shows the timing. Run the [Python and C++ checks](biohub/README.md#check-the-serial-protocol-without-boards) to reproduce the simulated sequence.
+A malformed frame can also make stale data look fresh. In an [offline replay](biohub/README.md#worked-timing-example), version 1.3.3 forwarded two frames with repeated JSON fields. Version 1.3.4 rejected both. The receiver retained the last valid pair for 4,499 ms and cleared it one millisecond later. The replay sends the Python bridge’s actual output to the ESP32 receiver code compiled on a PC. It uses simulated sensors.
 
 ## Original STM32 prototype
 
@@ -107,6 +107,8 @@ The illustration uses example values to explain the display sequence. See the [s
 
 | Question | Answer |
 |---|---|
+| Can I reproduce the timeout without boards? | Yes. Run the [offline checks](biohub/README.md#check-the-serial-protocol-without-boards) with Python, pySerial, and a C++17 compiler. |
+| What if a JSON field appears twice? | The bridge discards the entire frame, even if both values agree. A discarded frame cannot restart the timer. |
 | Does this repository use MAX30102? | The firmware uses the MAX30100 module and its `MAX30100_PulseOximeter.h` library. |
 | Why call the result an estimate? | The repository contains no calibration or clinical-comparison evidence. |
 | What should a reviewer open first? | Start with the BioHub setup guide for the five-channel extension or the original firmware and demonstration for the standalone STM32 monitor. |

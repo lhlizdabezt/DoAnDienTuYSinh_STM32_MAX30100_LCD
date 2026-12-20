@@ -59,19 +59,38 @@ The [November 27 bench verification report](docs/bench-verification.md) records 
 
 ## Check the serial protocol without boards
 
-The [test record](docs/serial-check.pdf) follows a simulated frame through an ESP32 information request and the exact 4.5-second expiration boundary. Run the 12 [Python tests](test_bridge.py) from `biohub/` using the environment above.
+From `biohub/`, use the Python environment above and put a C++17 compiler named `g++` on your PATH. The checks need no boards or network connection.
 
-```powershell
+~~~powershell
 .\.venv\Scripts\python.exe -m unittest -v
-```
-
-To test the receiving side with a C++17 compiler, put `g++` on your PATH and run the following command in the same directory.
-
-```powershell
 .\.venv\Scripts\python.exe tests\check_receiver.py
-```
+.\.venv\Scripts\python.exe tests\check_bridge_receiver.py
+~~~
 
-The [receiver test](tests/check_receiver.py) compiles the serial parser and telemetry functions from [ESP32Hub.ino](firmware/ESP32Hub/ESP32Hub.ino) with a [simulated clock, serial port, and sensor inputs](tests/receiver.cpp). It checks 16 snapshots covering split input, malformed packets, expiration, and the 32-bit millisecond timer wrapping to zero. It uses the host compiler and leaves the hardware untouched. This test does not cover radio performance, sensor calibration, or the board toolchain.
+| Check | Scope | Expected result |
+| --- | --- | --- |
+| [Python bridge](test_bridge.py) | Serial input, duplicate JSON fields, connection handling, CSV output, and freshness | 15 tests pass |
+| [C++ receiver](tests/check_receiver.py) | Split and malformed packets, timeouts, and a 32-bit timer wrapping to zero | 16 snapshots match |
+| [Bridge and receiver](tests/check_bridge_receiver.py) | Forwarded bytes, returned telemetry, and changing environmental values | 12 snapshots match |
+
+The tests compile the serial and telemetry functions from [ESP32Hub.ino](firmware/ESP32Hub/ESP32Hub.ino) with a [simulated clock, serial port, and sensors](tests/receiver.cpp). The integration test captures every byte the Python bridge writes to the simulated ESP32 port, including information requests. It feeds those bytes to the receiver, then replays the receiver’s JSON output through the bridge on the following poll. The test checks both directions and verifies that the returned snapshots do not change the outgoing bytes.
+
+### Worked timing example
+
+At 5,000 ms, the bridge finishes reading a split STM32 frame and sends `VITALS,1,72.0,99.0,ok`. At 9,000 ms, it receives `{"bpm":73,"bpm":88,"spo2":97}`. Version 1.3.3 kept the second heart rate. The bridge now rejects a repeated field anywhere in a JSON frame from either board. A rejected frame leaves the previous data and its expiration time unchanged.
+
+| Simulated time (ms) | Event | Receiver result |
+| ---: | --- | --- |
+| 5,000 | First complete valid frame | 72.0 bpm and 99.0% SpO2 |
+| 8,040 | ESP32 information reply | No retransmission |
+| 9,000 and 9,400 | Repeated field, then out-of-range SpO2 | Last valid pair remains |
+| 9,499 | 4,499 ms since the last accepted packet | 72.0 bpm and 99.0% SpO2 |
+| 9,500 | 4,500 ms elapsed | Offline with both fields set to `null` |
+| 10,000 | Next valid frame | 76.5 bpm and 98.0% SpO2 |
+
+At expiration, the simulated AHT20 inputs change from 26.2 °C and 58.5% RH to 26.3 °C and 58.4% RH. The simulated BH1750 input changes from 0 to 120 lx. All three values reach the PC on its next poll. These timestamps are selected test points. The physical dashboard refreshes about once a second.
+
+The [v1.3.3 test record](docs/serial-check.pdf) describes the two earlier, independent checks. Version 1.3.4 adds the combined replay and leaves both boards’ firmware unchanged. The [hardware session](docs/bench-verification.md) used BioHub 1.1.0. The replay does not test the radio, sensor accuracy, or the board toolchain.
 
 ## Troubleshooting
 

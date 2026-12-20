@@ -48,6 +48,14 @@ def number(value, minimum, maximum):
     return None
 
 
+def unique_object(pairs):
+    """Require unique field names within each object in a serial frame."""
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate field in serial frame")
+    return result
+
+
 def read_vitals(line):
     if line == "STATUS:WAIT_FINGER":
         return Vitals()
@@ -56,7 +64,7 @@ def read_vitals(line):
 
     if line.startswith("{"):
         try:
-            data = json.loads(line)
+            data = json.loads(line, object_pairs_hook=unique_object)
         except (ValueError, RecursionError):
             return None
         if not isinstance(data, dict) or not {"bpm", "spo2"} <= data.keys():
@@ -84,7 +92,7 @@ def read_snapshot(line):
     if not line.startswith("SNAP "):
         return None
     try:
-        data = json.loads(line[5:])
+        data = json.loads(line[5:], object_pairs_hook=unique_object)
     except (ValueError, RecursionError):
         return None
     if (not isinstance(data, dict) or type(data.get("v")) is not int

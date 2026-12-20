@@ -1,3 +1,11 @@
+# v1.3.4 - Reject duplicate serial fields and replay the bridge output
+
+The Python bridge rejects repeated JSON fields from either board. In a [12-snapshot replay](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/blob/v1.3.4/biohub/README.md#worked-timing-example), version 1.3.3 forwarded two valid readings and two malformed frames. Version 1.3.4 forwarded only the two valid readings. The receiver cleared the pair 4,500 ms after the first valid packet and accepted the next valid frame. All three simulated environmental channels remained available.
+
+All 15 Python tests passed. The [offline checks](https://github.com/lhlizdabezt/DoAnDienTuYSinh_STM32_MAX30100_LCD/blob/v1.3.4/biohub/README.md#check-the-serial-protocol-without-boards) also verified 16 standalone receiver snapshots and 12 combined snapshots with Python 3.14.3, pySerial 3.5, and GCC 16.1.0. Both board programs remain unchanged. The November bench session used BioHub 1.1.0.
+
+Download **BioHub-source-v1.3.4.zip** for the source and instructions. **bridge-replay.txt** contains the simulated timeline. The included **serial-check.pdf** documents the earlier v1.3.3 checks.
+
 # v1.3.3 - Serial forwarding and timeout checks
 
 The Python bridge now waits for a new STM32 frame after a delayed ESP32 connection. Repeated Wi-Fi information replies no longer cause an old measurement to restart the receiver’s timeout. The bridge also rejects malformed numeric fields and reconnects after incomplete writes.
